@@ -4,7 +4,7 @@ Gov_Service_Request_Portal is a portfolio-focused full stack government service 
 
 ## Phase Status
 
-Phase 3 adds EF Core migrations, deterministic mock seed data, combined request filtering, and a summary reporting endpoint.
+Phase 4 adds a Vite React TypeScript frontend dashboard connected to the ASP.NET Core REST API.
 
 ## Public Repository Safety
 
@@ -24,6 +24,9 @@ This project is designed to be safe for public portfolio use.
 - SQLite
 - Swagger/OpenAPI
 - xUnit
+- React
+- TypeScript
+- Vite
 
 ## Current API Endpoints
 
@@ -50,6 +53,32 @@ dotnet tool run dotnet-ef database update --project src\Gov_Service_Request_Port
 
 Local database files such as `Gov_Service_Request_Portal.db` are ignored and should not be committed.
 
+## Local Run Instructions
+
+Backend:
+
+```powershell
+dotnet tool restore
+dotnet tool run dotnet-ef database update --project src\Gov_Service_Request_Portal.Infrastructure\Gov_Service_Request_Portal.Infrastructure.csproj --startup-project src\Gov_Service_Request_Portal.Api\Gov_Service_Request_Portal.Api.csproj
+dotnet run --project src\Gov_Service_Request_Portal.Api\Gov_Service_Request_Portal.Api.csproj
+```
+
+Frontend:
+
+```powershell
+cd GovServicePortal.Client
+npm install
+npm run dev
+```
+
+The frontend reads the backend URL from `VITE_API_BASE_URL`. Create a local `.env` only when you need to override the default; use `.env.example` as the placeholder template. Real `.env` files are ignored and should not be committed.
+
+```text
+VITE_API_BASE_URL=http://localhost:5157
+```
+
+The app runs locally and uses mock/demo data only.
+
 ## Seed Data
 
 The initial migration seeds deterministic demo data:
@@ -72,8 +101,16 @@ All seeded names, emails, phone numbers, addresses, request descriptions, and no
 - `requestsByCategory`
 - `requestsByStatus`
 
+## Screenshots
+
+Add screenshots here after running the frontend locally:
+
+- Staff dashboard
+- Citizen request submission
+- Request list and filters
+- Request detail view
+
 ## Future Improvements
 
 - Add ASP.NET Core Identity for production-style authentication and authorization.
-- Add the React TypeScript dashboard.
 - Add deployment documentation for free/local-first hosting options.
