@@ -114,14 +114,14 @@ public class ServiceRequestServiceTests
         var results = await service.GetRequestsAsync(new ServiceRequestQueryParameters
         {
             Status = RequestStatus.Submitted,
-            Category = "PublicWorks",
+            Category = "TestPublicWorks",
             Priority = RequestPriority.High,
             Department = "PublicWorks"
         });
 
         var request = Assert.Single(results);
         Assert.Equal(RequestStatus.Submitted, request.Status);
-        Assert.Equal("PublicWorks", request.Category);
+        Assert.Equal("TestPublicWorks", request.Category);
         Assert.Equal(RequestPriority.High, request.Priority);
         Assert.Equal("PublicWorks", request.AssignedDepartment);
     }
@@ -235,13 +235,13 @@ public class ServiceRequestServiceTests
 
             var publicWorks = new RequestCategory
             {
-                Name = "PublicWorks",
+                Name = "TestPublicWorks",
                 Description = "Roads, utilities, and public infrastructure"
             };
 
             var motorVehicles = new RequestCategory
             {
-                Name = "MotorVehicles",
+                Name = "TestMotorVehicles",
                 Description = "Vehicle registration and records"
             };
 

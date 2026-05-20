@@ -4,7 +4,7 @@ Gov_Service_Request_Portal is a portfolio-focused full stack government service 
 
 ## Phase Status
 
-Phase 2 adds validation, service-layer business rules, request filtering, and lightweight staff-only workflow checks through the `X-User-Role: Staff` header.
+Phase 3 adds EF Core migrations, deterministic mock seed data, combined request filtering, and a summary reporting endpoint.
 
 ## Public Repository Safety
 
@@ -12,8 +12,8 @@ This project is designed to be safe for public portfolio use.
 
 - No secrets are required to build or run the project locally.
 - No API keys, tokens, passwords, private certificates, or paid services are used.
-- SQLite is used for local development through EF Core.
-- All future seed data must be fictional mock/demo data only.
+- SQLite is used for local development through EF Core to keep the project free and portable.
+- Seed data is fictional mock/demo data only.
 - Environment variables should be used for any future secret configuration.
 
 ## Approved Local Stack
@@ -31,15 +31,49 @@ This project is designed to be safe for public portfolio use.
 | --- | --- | --- |
 | GET | `/api/health` | Basic service health check |
 | GET | `/api/requests` | List service requests |
+| GET | `/api/requests?status=Submitted&priority=High&department=MotorVehicles` | Filter service requests |
 | GET | `/api/requests/{id}` | Get one service request |
 | POST | `/api/requests` | Create a service request |
 | PUT | `/api/requests/{id}` | Update a service request |
 | PATCH | `/api/requests/{id}/status` | Staff workflow status update |
 | DELETE | `/api/requests/{id}` | Delete a service request |
+| GET | `/api/reports/summary` | Request volume and workflow summary metrics |
+
+## Database Migrations
+
+The backend uses SQLite locally through EF Core. To create or update the local database:
+
+```powershell
+dotnet tool restore
+dotnet tool run dotnet-ef database update --project src\Gov_Service_Request_Portal.Infrastructure\Gov_Service_Request_Portal.Infrastructure.csproj --startup-project src\Gov_Service_Request_Portal.Api\Gov_Service_Request_Portal.Api.csproj
+```
+
+Local database files such as `Gov_Service_Request_Portal.db` are ignored and should not be committed.
+
+## Seed Data
+
+The initial migration seeds deterministic demo data:
+
+- 5 fictional citizens
+- 5 request categories
+- 15 service requests
+- 7 agency notes
+
+All seeded names, emails, phone numbers, addresses, request descriptions, and notes are mock/demo values for portfolio use.
+
+## Reporting
+
+`GET /api/reports/summary` returns:
+
+- `totalRequests`
+- `openRequests`
+- `resolvedRequests`
+- `averageDaysOpen`
+- `requestsByCategory`
+- `requestsByStatus`
 
 ## Future Improvements
 
 - Add ASP.NET Core Identity for production-style authentication and authorization.
-- Add database migrations and fictional seed data.
 - Add the React TypeScript dashboard.
-- Expand backend test coverage for business rules and reporting.
+- Add deployment documentation for free/local-first hosting options.

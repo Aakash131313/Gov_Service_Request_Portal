@@ -13,6 +13,7 @@ builder.Services.AddDbContext<GovServiceDbContext>(options =>
     options.UseSqlite(connectionString));
 
 builder.Services.AddScoped<IServiceRequestService, ServiceRequestService>();
+builder.Services.AddScoped<IReportService, ReportService>();
 
 builder.Services.AddControllers();
 builder.Services.Configure<ApiBehaviorOptions>(options =>

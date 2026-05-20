@@ -61,5 +61,7 @@ public class GovServiceDbContext(DbContextOptions<GovServiceDbContext> options) 
                 .HasForeignKey(note => note.ServiceRequestId)
                 .OnDelete(DeleteBehavior.Cascade);
         });
+
+        DatabaseSeedData.Apply(modelBuilder);
     }
 }
