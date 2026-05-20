@@ -1,0 +1,50 @@
+﻿
+Microsoft Visual Studio Solution File, Format Version 12.00
+# Visual Studio Version 17
+VisualStudioVersion = 17.0.31903.59
+MinimumVisualStudioVersion = 10.0.40219.1
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "src", "src", "{FAC1B2DA-74DE-467B-82B8-61E79EC228D2}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Gov_Service_Request_Portal.Api", "src\Gov_Service_Request_Portal.Api\Gov_Service_Request_Portal.Api.csproj", "{DCE3C41E-D032-45D1-85FF-F19C28407AD6}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Gov_Service_Request_Portal.Core", "src\Gov_Service_Request_Portal.Core\Gov_Service_Request_Portal.Core.csproj", "{44902591-CE5F-4683-946B-C30F7A4063A8}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Gov_Service_Request_Portal.Infrastructure", "src\Gov_Service_Request_Portal.Infrastructure\Gov_Service_Request_Portal.Infrastructure.csproj", "{11E7CEBD-AFD0-4E25-A67D-7D71C1EE1780}"
+EndProject
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "tests", "tests", "{DB45F668-EBBC-4B4E-96D6-F01BC74AEEDE}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Gov_Service_Request_Portal.Tests", "tests\Gov_Service_Request_Portal.Tests\Gov_Service_Request_Portal.Tests.csproj", "{9A013BCF-3283-4D06-9F93-56D585BC2820}"
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug|Any CPU = Debug|Any CPU
+		Release|Any CPU = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(SolutionProperties) = preSolution
+		HideSolutionNode = FALSE
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{DCE3C41E-D032-45D1-85FF-F19C28407AD6}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{DCE3C41E-D032-45D1-85FF-F19C28407AD6}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{DCE3C41E-D032-45D1-85FF-F19C28407AD6}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{DCE3C41E-D032-45D1-85FF-F19C28407AD6}.Release|Any CPU.Build.0 = Release|Any CPU
+		{44902591-CE5F-4683-946B-C30F7A4063A8}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{44902591-CE5F-4683-946B-C30F7A4063A8}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{44902591-CE5F-4683-946B-C30F7A4063A8}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{44902591-CE5F-4683-946B-C30F7A4063A8}.Release|Any CPU.Build.0 = Release|Any CPU
+		{11E7CEBD-AFD0-4E25-A67D-7D71C1EE1780}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{11E7CEBD-AFD0-4E25-A67D-7D71C1EE1780}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{11E7CEBD-AFD0-4E25-A67D-7D71C1EE1780}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{11E7CEBD-AFD0-4E25-A67D-7D71C1EE1780}.Release|Any CPU.Build.0 = Release|Any CPU
+		{9A013BCF-3283-4D06-9F93-56D585BC2820}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{9A013BCF-3283-4D06-9F93-56D585BC2820}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{9A013BCF-3283-4D06-9F93-56D585BC2820}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{9A013BCF-3283-4D06-9F93-56D585BC2820}.Release|Any CPU.Build.0 = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(NestedProjects) = preSolution
+		{DCE3C41E-D032-45D1-85FF-F19C28407AD6} = {FAC1B2DA-74DE-467B-82B8-61E79EC228D2}
+		{44902591-CE5F-4683-946B-C30F7A4063A8} = {FAC1B2DA-74DE-467B-82B8-61E79EC228D2}
+		{11E7CEBD-AFD0-4E25-A67D-7D71C1EE1780} = {FAC1B2DA-74DE-467B-82B8-61E79EC228D2}
+		{9A013BCF-3283-4D06-9F93-56D585BC2820} = {DB45F668-EBBC-4B4E-96D6-F01BC74AEEDE}
+	EndGlobalSection
+EndGlobal

@@ -1,0 +1,52 @@
+# Build output
+bin/
+obj/
+artifacts/
+dist/
+build/
+TestResults/
+coverage/
+
+# Local package/runtime caches
+.dotnet/
+.nuget/
+.appdata/
+.localappdata/
+
+# Frontend dependencies and caches
+node_modules/
+.vite/
+.next/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+
+# Environment and local configuration
+.env
+.env.*
+!.env.example
+appsettings.*.local.json
+secrets.json
+
+# Logs
+logs/
+*.log
+
+# Local databases
+*.db
+*.sqlite
+*.sqlite3
+
+# IDE and editor files
+.vs/
+.vscode/
+.idea/
+*.user
+*.suo
+*.userosscache
+*.sln.docstates
+
+# OS metadata
+.DS_Store
+Thumbs.db

@@ -1,0 +1,11 @@
+@Gov_Service_Request_Portal.Api_HostAddress = http://localhost:5157
+
+GET {{Gov_Service_Request_Portal.Api_HostAddress}}/api/health
+Accept: application/json
+
+###
+
+GET {{Gov_Service_Request_Portal.Api_HostAddress}}/api/requests
+Accept: application/json
+
+###
