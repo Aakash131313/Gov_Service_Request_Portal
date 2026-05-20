@@ -1,6 +1,9 @@
+using System.ComponentModel.DataAnnotations;
+using System.Net.Mail;
 using Gov_Service_Request_Portal.Core.DTOs;
 using Gov_Service_Request_Portal.Core.Entities;
 using Gov_Service_Request_Portal.Core.Enums;
+using Gov_Service_Request_Portal.Core.Common;
 using Gov_Service_Request_Portal.Core.Interfaces;
 using Gov_Service_Request_Portal.Infrastructure.Data;
 using Microsoft.EntityFrameworkCore;
@@ -58,21 +61,37 @@ public class ServiceRequestService(GovServiceDbContext dbContext) : IServiceRequ
         return request is null ? null : MapToDto(request);
     }
 
-    public async Task<ServiceRequestDto> CreateRequestAsync(
+    public async Task<ServiceResult<ServiceRequestDto>> CreateRequestAsync(
         CreateServiceRequestDto request,
         CancellationToken cancellationToken = default)
     {
-        var citizenExists = await dbContext.Citizens.AnyAsync(citizen => citizen.Id == request.CitizenId, cancellationToken);
+        var validationError = ValidateDto(request);
+        if (validationError is not null)
+        {
+            return ServiceResult<ServiceRequestDto>.Failure(OperationErrorType.Validation, validationError);
+        }
+
+        var citizen = await dbContext.Citizens.FirstOrDefaultAsync(c => c.Id == request.CitizenId, cancellationToken);
         var categoryExists = await dbContext.RequestCategories.AnyAsync(category => category.Id == request.RequestCategoryId, cancellationToken);
 
-        if (!citizenExists)
+        if (citizen is null)
         {
-            throw new ArgumentException("CitizenId does not match an existing citizen.", nameof(request));
+            return ServiceResult<ServiceRequestDto>.Failure(
+                OperationErrorType.Validation,
+                "CitizenId does not match an existing citizen.");
+        }
+
+        validationError = ValidateCitizenContact(citizen);
+        if (validationError is not null)
+        {
+            return ServiceResult<ServiceRequestDto>.Failure(OperationErrorType.Validation, validationError);
         }
 
         if (!categoryExists)
         {
-            throw new ArgumentException("RequestCategoryId does not match an existing category.", nameof(request));
+            return ServiceResult<ServiceRequestDto>.Failure(
+                OperationErrorType.Validation,
+                "RequestCategoryId does not match an existing category.");
         }
 
         var now = DateTime.UtcNow;
@@ -92,20 +111,29 @@ public class ServiceRequestService(GovServiceDbContext dbContext) : IServiceRequ
         dbContext.ServiceRequests.Add(entity);
         await dbContext.SaveChangesAsync(cancellationToken);
 
-        return await GetRequestByIdAsync(entity.Id, cancellationToken)
+        var createdRequest = await GetRequestByIdAsync(entity.Id, cancellationToken)
             ?? throw new InvalidOperationException("Created request could not be loaded.");
+
+        return ServiceResult<ServiceRequestDto>.Success(createdRequest);
     }
 
-    public async Task<ServiceRequestDto?> UpdateRequestAsync(
+    public async Task<ServiceResult<ServiceRequestDto>> UpdateRequestAsync(
         int id,
         UpdateServiceRequestDto request,
+        string? userRole,
         CancellationToken cancellationToken = default)
     {
+        var validationError = ValidateDto(request);
+        if (validationError is not null)
+        {
+            return ServiceResult<ServiceRequestDto>.Failure(OperationErrorType.Validation, validationError);
+        }
+
         var entity = await dbContext.ServiceRequests.FirstOrDefaultAsync(serviceRequest => serviceRequest.Id == id, cancellationToken);
 
         if (entity is null)
         {
-            return null;
+            return ServiceResult<ServiceRequestDto>.Failure(OperationErrorType.NotFound, "Service request was not found.");
         }
 
         if (request.RequestCategoryId.HasValue)
@@ -115,9 +143,23 @@ public class ServiceRequestService(GovServiceDbContext dbContext) : IServiceRequ
 
             if (!categoryExists)
             {
-                throw new ArgumentException("RequestCategoryId does not match an existing category.", nameof(request));
+                return ServiceResult<ServiceRequestDto>.Failure(
+                    OperationErrorType.Validation,
+                    "RequestCategoryId does not match an existing category.");
             }
+        }
 
+        if (request.Status.HasValue)
+        {
+            validationError = ApplyStatusTransition(entity, request.Status.Value, request.ResolutionNotes, userRole);
+            if (validationError is not null)
+            {
+                return StatusTransitionFailure(validationError);
+            }
+        }
+
+        if (request.RequestCategoryId.HasValue)
+        {
             entity.RequestCategoryId = request.RequestCategoryId.Value;
         }
 
@@ -129,11 +171,6 @@ public class ServiceRequestService(GovServiceDbContext dbContext) : IServiceRequ
         if (!string.IsNullOrWhiteSpace(request.Description))
         {
             entity.Description = request.Description.Trim();
-        }
-
-        if (request.Status.HasValue)
-        {
-            entity.Status = request.Status.Value;
         }
 
         if (request.Priority.HasValue)
@@ -159,7 +196,52 @@ public class ServiceRequestService(GovServiceDbContext dbContext) : IServiceRequ
 
         await dbContext.SaveChangesAsync(cancellationToken);
 
-        return await GetRequestByIdAsync(entity.Id, cancellationToken);
+        var updatedRequest = await GetRequestByIdAsync(entity.Id, cancellationToken)
+            ?? throw new InvalidOperationException("Updated request could not be loaded.");
+
+        return ServiceResult<ServiceRequestDto>.Success(updatedRequest);
+    }
+
+    public async Task<ServiceResult<ServiceRequestDto>> UpdateRequestStatusAsync(
+        int id,
+        UpdateRequestStatusDto request,
+        string? userRole,
+        CancellationToken cancellationToken = default)
+    {
+        var validationError = ValidateDto(request);
+        if (validationError is not null)
+        {
+            return ServiceResult<ServiceRequestDto>.Failure(OperationErrorType.Validation, validationError);
+        }
+
+        var entity = await dbContext.ServiceRequests.FirstOrDefaultAsync(serviceRequest => serviceRequest.Id == id, cancellationToken);
+
+        if (entity is null)
+        {
+            return ServiceResult<ServiceRequestDto>.Failure(OperationErrorType.NotFound, "Service request was not found.");
+        }
+
+        validationError = ApplyStatusTransition(entity, request.Status, request.ResolutionNotes, userRole);
+        if (validationError is not null)
+        {
+            return StatusTransitionFailure(validationError);
+        }
+
+        if (request.ResolutionNotes is not null)
+        {
+            entity.ResolutionNotes = string.IsNullOrWhiteSpace(request.ResolutionNotes)
+                ? null
+                : request.ResolutionNotes.Trim();
+        }
+
+        entity.UpdatedAt = DateTime.UtcNow;
+
+        await dbContext.SaveChangesAsync(cancellationToken);
+
+        var updatedRequest = await GetRequestByIdAsync(entity.Id, cancellationToken)
+            ?? throw new InvalidOperationException("Updated request could not be loaded.");
+
+        return ServiceResult<ServiceRequestDto>.Success(updatedRequest);
     }
 
     public async Task<bool> DeleteRequestAsync(int id, CancellationToken cancellationToken = default)
@@ -200,5 +282,100 @@ public class ServiceRequestService(GovServiceDbContext dbContext) : IServiceRequ
                 .OrderByDescending(note => note.CreatedAt)
                 .Select(note => new AgencyNoteDto(note.Id, note.ServiceRequestId, note.NoteText, note.CreatedBy, note.CreatedAt))
                 .ToList());
+    }
+
+    private static string? ValidateDto(object dto)
+    {
+        var validationResults = new List<ValidationResult>();
+        var context = new ValidationContext(dto);
+
+        return Validator.TryValidateObject(dto, context, validationResults, true)
+            ? null
+            : string.Join(" ", validationResults.Select(result => result.ErrorMessage));
+    }
+
+    private static string? ValidateCitizenContact(Citizen citizen)
+    {
+        if (!MailAddress.TryCreate(citizen.Email, out _))
+        {
+            return "Citizen email address is invalid.";
+        }
+
+        if (!string.IsNullOrWhiteSpace(citizen.PhoneNumber))
+        {
+            var digitCount = citizen.PhoneNumber.Count(char.IsDigit);
+            if (digitCount < 7)
+            {
+                return "Citizen phone number is invalid.";
+            }
+        }
+
+        return null;
+    }
+
+    private static string? ApplyStatusTransition(
+        ServiceRequest request,
+        RequestStatus newStatus,
+        string? resolutionNotes,
+        string? userRole)
+    {
+        if (!Enum.IsDefined(newStatus))
+        {
+            return "Status must be a valid request status.";
+        }
+
+        if (request.Status == newStatus)
+        {
+            return null;
+        }
+
+        if (RequiresStaff(newStatus) && !IsStaff(userRole))
+        {
+            return "Only staff can move requests to InReview, Resolved, or Rejected.";
+        }
+
+        if (newStatus == RequestStatus.Resolved && string.IsNullOrWhiteSpace(resolutionNotes))
+        {
+            return "Resolved requests require resolution notes.";
+        }
+
+        if (!IsValidTransition(request.Status, newStatus))
+        {
+            return $"Invalid status transition from {request.Status} to {newStatus}.";
+        }
+
+        request.Status = newStatus;
+        return null;
+    }
+
+    private static ServiceResult<ServiceRequestDto> StatusTransitionFailure(string message)
+    {
+        var errorType = message.StartsWith("Only staff", StringComparison.OrdinalIgnoreCase)
+            ? OperationErrorType.Forbidden
+            : OperationErrorType.Validation;
+
+        return ServiceResult<ServiceRequestDto>.Failure(errorType, message);
+    }
+
+    private static bool RequiresStaff(RequestStatus status)
+    {
+        return status is RequestStatus.InReview or RequestStatus.Resolved or RequestStatus.Rejected;
+    }
+
+    private static bool IsStaff(string? userRole)
+    {
+        return string.Equals(userRole, "Staff", StringComparison.OrdinalIgnoreCase);
+    }
+
+    private static bool IsValidTransition(RequestStatus currentStatus, RequestStatus newStatus)
+    {
+        return currentStatus switch
+        {
+            RequestStatus.Submitted => newStatus is RequestStatus.InReview or RequestStatus.Rejected,
+            RequestStatus.InReview => newStatus is RequestStatus.Resolved or RequestStatus.Rejected,
+            RequestStatus.Resolved => false,
+            RequestStatus.Rejected => false,
+            _ => false
+        };
     }
 }

@@ -4,7 +4,7 @@ Gov_Service_Request_Portal is a portfolio-focused full stack government service 
 
 ## Phase Status
 
-Phase 1 establishes the ASP.NET Core Web API foundation, layered .NET solution structure, EF Core SQLite data access, DTO-based REST endpoints, and Swagger/OpenAPI support.
+Phase 2 adds validation, service-layer business rules, request filtering, and lightweight staff-only workflow checks through the `X-User-Role: Staff` header.
 
 ## Public Repository Safety
 
@@ -34,6 +34,7 @@ This project is designed to be safe for public portfolio use.
 | GET | `/api/requests/{id}` | Get one service request |
 | POST | `/api/requests` | Create a service request |
 | PUT | `/api/requests/{id}` | Update a service request |
+| PATCH | `/api/requests/{id}/status` | Staff workflow status update |
 | DELETE | `/api/requests/{id}` | Delete a service request |
 
 ## Future Improvements

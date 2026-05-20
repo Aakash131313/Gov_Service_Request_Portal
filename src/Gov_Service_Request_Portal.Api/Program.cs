@@ -1,6 +1,7 @@
 using Gov_Service_Request_Portal.Core.Interfaces;
 using Gov_Service_Request_Portal.Infrastructure.Data;
 using Gov_Service_Request_Portal.Infrastructure.Services;
+using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
 
 var builder = WebApplication.CreateBuilder(args);
@@ -14,6 +15,23 @@ builder.Services.AddDbContext<GovServiceDbContext>(options =>
 builder.Services.AddScoped<IServiceRequestService, ServiceRequestService>();
 
 builder.Services.AddControllers();
+builder.Services.Configure<ApiBehaviorOptions>(options =>
+{
+    options.InvalidModelStateResponseFactory = context =>
+    {
+        var errors = context.ModelState
+            .Where(entry => entry.Value?.Errors.Count > 0)
+            .ToDictionary(
+                entry => entry.Key,
+                entry => entry.Value!.Errors.Select(error => error.ErrorMessage).ToArray());
+
+        return new BadRequestObjectResult(new
+        {
+            message = "Validation failed.",
+            errors
+        });
+    };
+});
 builder.Services.AddEndpointsApiExplorer();
 builder.Services.AddSwaggerGen();
 

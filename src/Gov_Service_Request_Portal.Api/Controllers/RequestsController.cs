@@ -1,3 +1,4 @@
+using Gov_Service_Request_Portal.Core.Common;
 using Gov_Service_Request_Portal.Core.DTOs;
 using Gov_Service_Request_Portal.Core.Interfaces;
 using Microsoft.AspNetCore.Mvc;
@@ -30,15 +31,11 @@ public class RequestsController(IServiceRequestService requestService) : Control
         CreateServiceRequestDto request,
         CancellationToken cancellationToken)
     {
-        try
-        {
-            var createdRequest = await requestService.CreateRequestAsync(request, cancellationToken);
-            return CreatedAtAction(nameof(GetRequest), new { id = createdRequest.Id }, createdRequest);
-        }
-        catch (ArgumentException exception)
-        {
-            return BadRequest(new { message = exception.Message });
-        }
+        var result = await requestService.CreateRequestAsync(request, cancellationToken);
+
+        return result.IsSuccess
+            ? CreatedAtAction(nameof(GetRequest), new { id = result.Value!.Id }, result.Value)
+            : ToErrorResult(result);
     }
 
     [HttpPut("{id:int}")]
@@ -47,15 +44,20 @@ public class RequestsController(IServiceRequestService requestService) : Control
         UpdateServiceRequestDto request,
         CancellationToken cancellationToken)
     {
-        try
-        {
-            var updatedRequest = await requestService.UpdateRequestAsync(id, request, cancellationToken);
-            return updatedRequest is null ? NotFound() : Ok(updatedRequest);
-        }
-        catch (ArgumentException exception)
-        {
-            return BadRequest(new { message = exception.Message });
-        }
+        var result = await requestService.UpdateRequestAsync(id, request, GetUserRole(), cancellationToken);
+
+        return result.IsSuccess ? Ok(result.Value) : ToErrorResult(result);
+    }
+
+    [HttpPatch("{id:int}/status")]
+    public async Task<ActionResult<ServiceRequestDto>> UpdateRequestStatus(
+        int id,
+        UpdateRequestStatusDto request,
+        CancellationToken cancellationToken)
+    {
+        var result = await requestService.UpdateRequestStatusAsync(id, request, GetUserRole(), cancellationToken);
+
+        return result.IsSuccess ? Ok(result.Value) : ToErrorResult(result);
     }
 
     [HttpDelete("{id:int}")]
@@ -63,5 +65,24 @@ public class RequestsController(IServiceRequestService requestService) : Control
     {
         var deleted = await requestService.DeleteRequestAsync(id, cancellationToken);
         return deleted ? NoContent() : NotFound();
+    }
+
+    private string? GetUserRole()
+    {
+        return Request.Headers.TryGetValue("X-User-Role", out var role)
+            ? role.FirstOrDefault()
+            : null;
+    }
+
+    private ActionResult<ServiceRequestDto> ToErrorResult(ServiceResult<ServiceRequestDto> result)
+    {
+        var response = new { message = result.ErrorMessage };
+
+        return result.ErrorType switch
+        {
+            OperationErrorType.Forbidden => StatusCode(StatusCodes.Status403Forbidden, response),
+            OperationErrorType.NotFound => NotFound(response),
+            _ => BadRequest(response)
+        };
     }
 }
