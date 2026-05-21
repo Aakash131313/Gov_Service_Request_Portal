@@ -6,7 +6,7 @@ namespace Gov_Service_Request_Portal.Infrastructure.Data;
 
 public static class DatabaseSeedData
 {
-    private static readonly DateTime BaseDate = new(2026, 1, 15, 9, 0, 0, DateTimeKind.Utc);
+    private static readonly DateTime BaseDate = new(2026, 5, 20, 9, 0, 0, DateTimeKind.Utc);
 
     public static void Apply(ModelBuilder modelBuilder)
     {

@@ -33,6 +33,31 @@ public class ServiceRequestServiceTests
     }
 
     [Fact]
+    public async Task CreateRequestAsync_WithCitizenContact_CreatesRequestForSubmittedCitizen()
+    {
+        await using var database = await TestDatabase.CreateAsync();
+        var service = new ServiceRequestService(database.Context);
+
+        var result = await service.CreateRequestAsync(new CreateServiceRequestDto
+        {
+            CitizenFirstName = "Morgan",
+            CitizenLastName = "Lee",
+            CitizenEmail = "morgan.lee@example.com",
+            CitizenPhoneNumber = "555-0140",
+            CitizenMailingAddress = "140 Demo Plaza",
+            RequestCategoryId = database.PublicWorksCategoryId,
+            Title = "Tree trimming request",
+            Description = "Branches are blocking the sidewalk in a demo scenario.",
+            Priority = RequestPriority.Medium,
+            AssignedDepartment = "PublicWorks"
+        });
+
+        Assert.True(result.IsSuccess);
+        Assert.Equal("Morgan Lee", result.Value!.CitizenName);
+        Assert.NotEqual(database.CitizenId, result.Value.CitizenId);
+    }
+
+    [Fact]
     public async Task CreateRequestAsync_WithInvalidInput_ReturnsValidationFailure()
     {
         await using var database = await TestDatabase.CreateAsync();

@@ -55,6 +55,7 @@ SQLite is used locally because it is free, portable, and easy to run without ser
 The service layer centralizes application behavior so controllers and tests do not duplicate business rules. It enforces:
 
 - New requests start as `Submitted`.
+- Citizen submissions can create a new citizen record from the entered contact information.
 - `UpdatedAt` changes when a request changes.
 - Staff-only transitions for `InReview`, `Resolved`, and `Rejected`.
 - Resolution notes are required for `Resolved`.

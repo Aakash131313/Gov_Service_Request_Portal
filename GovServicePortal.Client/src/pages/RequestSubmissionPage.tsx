@@ -5,7 +5,7 @@ import { Card } from "../components/Card";
 import { ErrorBanner } from "../components/ErrorBanner";
 import { Field, SelectInput, TextArea, TextInput } from "../components/Field";
 import type { RequestPriority } from "../types/requests";
-import { demoCitizenId, departments, requestCategories, requestPriorities } from "../utils/constants";
+import { departments, requestCategories, requestPriorities } from "../utils/constants";
 import { toErrorMessage } from "../utils/format";
 
 interface SubmissionForm {
@@ -13,6 +13,7 @@ interface SubmissionForm {
   lastName: string;
   email: string;
   phoneNumber: string;
+  mailingAddress: string;
   title: string;
   description: string;
   requestCategoryId: string;
@@ -25,6 +26,7 @@ const initialForm: SubmissionForm = {
   lastName: "",
   email: "",
   phoneNumber: "",
+  mailingAddress: "",
   title: "",
   description: "",
   requestCategoryId: "1",
@@ -72,7 +74,11 @@ export function RequestSubmissionPage() {
     setIsSubmitting(true);
     try {
       const created = await apiClient.createRequest({
-        citizenId: demoCitizenId,
+        citizenFirstName: form.firstName.trim(),
+        citizenLastName: form.lastName.trim(),
+        citizenEmail: form.email.trim(),
+        citizenPhoneNumber: form.phoneNumber.trim() || undefined,
+        citizenMailingAddress: form.mailingAddress.trim() || undefined,
         title: form.title.trim(),
         description: form.description.trim(),
         requestCategoryId: Number(form.requestCategoryId),
@@ -106,6 +112,9 @@ export function RequestSubmissionPage() {
           </Field>
           <Field label="Phone" error={errors.phoneNumber}>
             <TextInput value={form.phoneNumber} onChange={(event) => updateField("phoneNumber", event.target.value)} />
+          </Field>
+          <Field label="Mailing Address">
+            <TextInput value={form.mailingAddress} onChange={(event) => updateField("mailingAddress", event.target.value)} />
           </Field>
           <Field label="Title" error={errors.title}>
             <TextInput value={form.title} onChange={(event) => updateField("title", event.target.value)} />

@@ -49,7 +49,7 @@ namespace Gov_Service_Request_Portal.Infrastructure.Data.Migrations
                         new
                         {
                             Id = 1,
-                            CreatedAt = new DateTime(2026, 1, 14, 10, 0, 0, 0, DateTimeKind.Utc),
+                            CreatedAt = new DateTime(2026, 5, 19, 10, 0, 0, 0, DateTimeKind.Utc),
                             CreatedBy = "Demo Staff",
                             NoteText = "Initial staff review started for the demo vehicle request.",
                             ServiceRequestId = 2
@@ -57,7 +57,7 @@ namespace Gov_Service_Request_Portal.Infrastructure.Data.Migrations
                         new
                         {
                             Id = 2,
-                            CreatedAt = new DateTime(2026, 1, 14, 10, 0, 0, 0, DateTimeKind.Utc),
+                            CreatedAt = new DateTime(2026, 5, 19, 10, 0, 0, 0, DateTimeKind.Utc),
                             CreatedBy = "Demo Staff",
                             NoteText = "Citizen was sent a demo permit status update.",
                             ServiceRequestId = 3
@@ -65,7 +65,7 @@ namespace Gov_Service_Request_Portal.Infrastructure.Data.Migrations
                         new
                         {
                             Id = 3,
-                            CreatedAt = new DateTime(2026, 1, 10, 10, 0, 0, 0, DateTimeKind.Utc),
+                            CreatedAt = new DateTime(2026, 5, 15, 10, 0, 0, 0, DateTimeKind.Utc),
                             CreatedBy = "Demo Supervisor",
                             NoteText = "Demo public works team assigned the streetlight request.",
                             ServiceRequestId = 7
@@ -73,7 +73,7 @@ namespace Gov_Service_Request_Portal.Infrastructure.Data.Migrations
                         new
                         {
                             Id = 4,
-                            CreatedAt = new DateTime(2026, 1, 9, 10, 0, 0, 0, DateTimeKind.Utc),
+                            CreatedAt = new DateTime(2026, 5, 14, 10, 0, 0, 0, DateTimeKind.Utc),
                             CreatedBy = "Demo Staff",
                             NoteText = "Document upload instructions were sent in the demo workflow.",
                             ServiceRequestId = 8
@@ -81,7 +81,7 @@ namespace Gov_Service_Request_Portal.Infrastructure.Data.Migrations
                         new
                         {
                             Id = 5,
-                            CreatedAt = new DateTime(2026, 1, 7, 10, 0, 0, 0, DateTimeKind.Utc),
+                            CreatedAt = new DateTime(2026, 5, 12, 10, 0, 0, 0, DateTimeKind.Utc),
                             CreatedBy = "Demo Staff",
                             NoteText = "Address update request moved to staff review.",
                             ServiceRequestId = 10
@@ -89,7 +89,7 @@ namespace Gov_Service_Request_Portal.Infrastructure.Data.Migrations
                         new
                         {
                             Id = 6,
-                            CreatedAt = new DateTime(2026, 1, 6, 10, 0, 0, 0, DateTimeKind.Utc),
+                            CreatedAt = new DateTime(2026, 5, 11, 10, 0, 0, 0, DateTimeKind.Utc),
                             CreatedBy = "Demo Supervisor",
                             NoteText = "Repair work order was marked complete in demo data.",
                             ServiceRequestId = 11
@@ -97,7 +97,7 @@ namespace Gov_Service_Request_Portal.Infrastructure.Data.Migrations
                         new
                         {
                             Id = 7,
-                            CreatedAt = new DateTime(2026, 1, 3, 10, 0, 0, 0, DateTimeKind.Utc),
+                            CreatedAt = new DateTime(2026, 5, 8, 10, 0, 0, 0, DateTimeKind.Utc),
                             CreatedBy = "Demo Staff",
                             NoteText = "Eligibility question routed for demo staff review.",
                             ServiceRequestId = 14
@@ -300,201 +300,201 @@ namespace Gov_Service_Request_Portal.Infrastructure.Data.Migrations
                             Id = 1,
                             AssignedDepartment = "PublicWorks",
                             CitizenId = 1,
-                            CreatedAt = new DateTime(2026, 1, 15, 9, 0, 0, 0, DateTimeKind.Utc),
+                            CreatedAt = new DateTime(2026, 5, 20, 9, 0, 0, 0, DateTimeKind.Utc),
                             Description = "Demo request for a cracked sidewalk near a community walkway.",
                             Priority = "High",
                             RequestCategoryId = 1,
                             Status = "Submitted",
                             Title = "Sidewalk repair request",
-                            UpdatedAt = new DateTime(2026, 1, 15, 15, 0, 0, 0, DateTimeKind.Utc)
+                            UpdatedAt = new DateTime(2026, 5, 20, 15, 0, 0, 0, DateTimeKind.Utc)
                         },
                         new
                         {
                             Id = 2,
                             AssignedDepartment = "MotorVehicles",
                             CitizenId = 2,
-                            CreatedAt = new DateTime(2026, 1, 14, 9, 0, 0, 0, DateTimeKind.Utc),
+                            CreatedAt = new DateTime(2026, 5, 19, 9, 0, 0, 0, DateTimeKind.Utc),
                             Description = "Demo request asking about renewal document requirements.",
                             Priority = "Medium",
                             RequestCategoryId = 2,
                             Status = "InReview",
                             Title = "Vehicle registration question",
-                            UpdatedAt = new DateTime(2026, 1, 14, 15, 0, 0, 0, DateTimeKind.Utc)
+                            UpdatedAt = new DateTime(2026, 5, 19, 15, 0, 0, 0, DateTimeKind.Utc)
                         },
                         new
                         {
                             Id = 3,
                             AssignedDepartment = "Permits",
                             CitizenId = 3,
-                            CreatedAt = new DateTime(2026, 1, 13, 9, 0, 0, 0, DateTimeKind.Utc),
+                            CreatedAt = new DateTime(2026, 5, 18, 9, 0, 0, 0, DateTimeKind.Utc),
                             Description = "Demo request checking the status of a residential permit.",
                             Priority = "Medium",
                             RequestCategoryId = 3,
                             ResolutionNotes = "Permit status was provided to the citizen.",
                             Status = "Resolved",
                             Title = "Permit status inquiry",
-                            UpdatedAt = new DateTime(2026, 1, 15, 9, 0, 0, 0, DateTimeKind.Utc)
+                            UpdatedAt = new DateTime(2026, 5, 20, 9, 0, 0, 0, DateTimeKind.Utc)
                         },
                         new
                         {
                             Id = 4,
                             AssignedDepartment = "BenefitsSupport",
                             CitizenId = 4,
-                            CreatedAt = new DateTime(2026, 1, 12, 9, 0, 0, 0, DateTimeKind.Utc),
+                            CreatedAt = new DateTime(2026, 5, 17, 9, 0, 0, 0, DateTimeKind.Utc),
                             Description = "Demo request for help scheduling a benefits support appointment.",
                             Priority = "Low",
                             RequestCategoryId = 4,
                             Status = "Submitted",
                             Title = "Benefits appointment support",
-                            UpdatedAt = new DateTime(2026, 1, 12, 15, 0, 0, 0, DateTimeKind.Utc)
+                            UpdatedAt = new DateTime(2026, 5, 17, 15, 0, 0, 0, DateTimeKind.Utc)
                         },
                         new
                         {
                             Id = 5,
                             AssignedDepartment = "AddressChange",
                             CitizenId = 5,
-                            CreatedAt = new DateTime(2026, 1, 11, 9, 0, 0, 0, DateTimeKind.Utc),
+                            CreatedAt = new DateTime(2026, 5, 16, 9, 0, 0, 0, DateTimeKind.Utc),
                             Description = "Demo request to correct a mailing address in records.",
                             Priority = "Low",
                             RequestCategoryId = 5,
                             ResolutionNotes = "Request was rejected because required verification was missing.",
                             Status = "Rejected",
                             Title = "Mailing address correction",
-                            UpdatedAt = new DateTime(2026, 1, 13, 9, 0, 0, 0, DateTimeKind.Utc)
+                            UpdatedAt = new DateTime(2026, 5, 18, 9, 0, 0, 0, DateTimeKind.Utc)
                         },
                         new
                         {
                             Id = 6,
                             AssignedDepartment = "MotorVehicles",
                             CitizenId = 1,
-                            CreatedAt = new DateTime(2026, 1, 10, 9, 0, 0, 0, DateTimeKind.Utc),
+                            CreatedAt = new DateTime(2026, 5, 15, 9, 0, 0, 0, DateTimeKind.Utc),
                             Description = "Demo request asking for clarification about a registration fee.",
                             Priority = "Medium",
                             RequestCategoryId = 2,
                             Status = "Submitted",
                             Title = "Registration fee clarification",
-                            UpdatedAt = new DateTime(2026, 1, 10, 15, 0, 0, 0, DateTimeKind.Utc)
+                            UpdatedAt = new DateTime(2026, 5, 15, 15, 0, 0, 0, DateTimeKind.Utc)
                         },
                         new
                         {
                             Id = 7,
                             AssignedDepartment = "PublicWorks",
                             CitizenId = 2,
-                            CreatedAt = new DateTime(2026, 1, 9, 9, 0, 0, 0, DateTimeKind.Utc),
+                            CreatedAt = new DateTime(2026, 5, 14, 9, 0, 0, 0, DateTimeKind.Utc),
                             Description = "Demo request reporting a streetlight outage on a sample block.",
                             Priority = "High",
                             RequestCategoryId = 1,
                             Status = "InReview",
                             Title = "Streetlight outage",
-                            UpdatedAt = new DateTime(2026, 1, 9, 15, 0, 0, 0, DateTimeKind.Utc)
+                            UpdatedAt = new DateTime(2026, 5, 14, 15, 0, 0, 0, DateTimeKind.Utc)
                         },
                         new
                         {
                             Id = 8,
                             AssignedDepartment = "BenefitsSupport",
                             CitizenId = 3,
-                            CreatedAt = new DateTime(2026, 1, 8, 9, 0, 0, 0, DateTimeKind.Utc),
+                            CreatedAt = new DateTime(2026, 5, 13, 9, 0, 0, 0, DateTimeKind.Utc),
                             Description = "Demo request for help with benefit document upload steps.",
                             Priority = "High",
                             RequestCategoryId = 4,
                             ResolutionNotes = "Citizen received document upload instructions.",
                             Status = "Resolved",
                             Title = "Benefit document upload help",
-                            UpdatedAt = new DateTime(2026, 1, 10, 9, 0, 0, 0, DateTimeKind.Utc)
+                            UpdatedAt = new DateTime(2026, 5, 15, 9, 0, 0, 0, DateTimeKind.Utc)
                         },
                         new
                         {
                             Id = 9,
                             AssignedDepartment = "Permits",
                             CitizenId = 4,
-                            CreatedAt = new DateTime(2026, 1, 7, 9, 0, 0, 0, DateTimeKind.Utc),
+                            CreatedAt = new DateTime(2026, 5, 12, 9, 0, 0, 0, DateTimeKind.Utc),
                             Description = "Demo request asking about inspection scheduling.",
                             Priority = "Medium",
                             RequestCategoryId = 3,
                             Status = "Submitted",
                             Title = "Permit inspection question",
-                            UpdatedAt = new DateTime(2026, 1, 7, 15, 0, 0, 0, DateTimeKind.Utc)
+                            UpdatedAt = new DateTime(2026, 5, 12, 15, 0, 0, 0, DateTimeKind.Utc)
                         },
                         new
                         {
                             Id = 10,
                             AssignedDepartment = "AddressChange",
                             CitizenId = 5,
-                            CreatedAt = new DateTime(2026, 1, 6, 9, 0, 0, 0, DateTimeKind.Utc),
+                            CreatedAt = new DateTime(2026, 5, 11, 9, 0, 0, 0, DateTimeKind.Utc),
                             Description = "Demo request asking whether an address update was processed.",
                             Priority = "Medium",
                             RequestCategoryId = 5,
                             Status = "InReview",
                             Title = "Address update confirmation",
-                            UpdatedAt = new DateTime(2026, 1, 6, 15, 0, 0, 0, DateTimeKind.Utc)
+                            UpdatedAt = new DateTime(2026, 5, 11, 15, 0, 0, 0, DateTimeKind.Utc)
                         },
                         new
                         {
                             Id = 11,
                             AssignedDepartment = "PublicWorks",
                             CitizenId = 1,
-                            CreatedAt = new DateTime(2026, 1, 5, 9, 0, 0, 0, DateTimeKind.Utc),
+                            CreatedAt = new DateTime(2026, 5, 10, 9, 0, 0, 0, DateTimeKind.Utc),
                             Description = "Demo request reporting a pothole in a training scenario.",
                             Priority = "Urgent",
                             RequestCategoryId = 1,
                             ResolutionNotes = "Repair work order was completed in the demo workflow.",
                             Status = "Resolved",
                             Title = "Pothole repair",
-                            UpdatedAt = new DateTime(2026, 1, 7, 9, 0, 0, 0, DateTimeKind.Utc)
+                            UpdatedAt = new DateTime(2026, 5, 12, 9, 0, 0, 0, DateTimeKind.Utc)
                         },
                         new
                         {
                             Id = 12,
                             AssignedDepartment = "MotorVehicles",
                             CitizenId = 2,
-                            CreatedAt = new DateTime(2026, 1, 4, 9, 0, 0, 0, DateTimeKind.Utc),
+                            CreatedAt = new DateTime(2026, 5, 9, 9, 0, 0, 0, DateTimeKind.Utc),
                             Description = "Demo request asking about a vehicle title record.",
                             Priority = "Medium",
                             RequestCategoryId = 2,
                             ResolutionNotes = "Request was rejected because duplicate demo records were submitted.",
                             Status = "Rejected",
                             Title = "Title record question",
-                            UpdatedAt = new DateTime(2026, 1, 6, 9, 0, 0, 0, DateTimeKind.Utc)
+                            UpdatedAt = new DateTime(2026, 5, 11, 9, 0, 0, 0, DateTimeKind.Utc)
                         },
                         new
                         {
                             Id = 13,
                             AssignedDepartment = "Permits",
                             CitizenId = 3,
-                            CreatedAt = new DateTime(2026, 1, 3, 9, 0, 0, 0, DateTimeKind.Utc),
+                            CreatedAt = new DateTime(2026, 5, 8, 9, 0, 0, 0, DateTimeKind.Utc),
                             Description = "Demo request asking for help completing a permit application.",
                             Priority = "High",
                             RequestCategoryId = 3,
                             Status = "Submitted",
                             Title = "Permit application help",
-                            UpdatedAt = new DateTime(2026, 1, 3, 15, 0, 0, 0, DateTimeKind.Utc)
+                            UpdatedAt = new DateTime(2026, 5, 8, 15, 0, 0, 0, DateTimeKind.Utc)
                         },
                         new
                         {
                             Id = 14,
                             AssignedDepartment = "BenefitsSupport",
                             CitizenId = 4,
-                            CreatedAt = new DateTime(2026, 1, 2, 9, 0, 0, 0, DateTimeKind.Utc),
+                            CreatedAt = new DateTime(2026, 5, 7, 9, 0, 0, 0, DateTimeKind.Utc),
                             Description = "Demo request asking about eligibility review steps.",
                             Priority = "Medium",
                             RequestCategoryId = 4,
                             Status = "InReview",
                             Title = "Benefits eligibility question",
-                            UpdatedAt = new DateTime(2026, 1, 2, 15, 0, 0, 0, DateTimeKind.Utc)
+                            UpdatedAt = new DateTime(2026, 5, 7, 15, 0, 0, 0, DateTimeKind.Utc)
                         },
                         new
                         {
                             Id = 15,
                             AssignedDepartment = "AddressChange",
                             CitizenId = 5,
-                            CreatedAt = new DateTime(2026, 1, 1, 9, 0, 0, 0, DateTimeKind.Utc),
+                            CreatedAt = new DateTime(2026, 5, 6, 9, 0, 0, 0, DateTimeKind.Utc),
                             Description = "Demo request reporting a typo in an address record.",
                             Priority = "Low",
                             RequestCategoryId = 5,
                             ResolutionNotes = "Address record typo was corrected in the demo workflow.",
                             Status = "Resolved",
                             Title = "Record address typo",
-                            UpdatedAt = new DateTime(2026, 1, 3, 9, 0, 0, 0, DateTimeKind.Utc)
+                            UpdatedAt = new DateTime(2026, 5, 8, 9, 0, 0, 0, DateTimeKind.Utc)
                         });
                 });
 

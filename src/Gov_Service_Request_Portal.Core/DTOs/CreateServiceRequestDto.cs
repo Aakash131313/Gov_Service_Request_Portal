@@ -5,13 +5,31 @@ namespace Gov_Service_Request_Portal.Core.DTOs;
 
 public class CreateServiceRequestDto : IValidatableObject
 {
+    private const int NameMaxLength = 100;
+    private const int EmailMaxLength = 254;
+    private const int PhoneMaxLength = 30;
+    private const int MailingAddressMaxLength = 300;
     private const int TitleMaxLength = 150;
     private const int DescriptionMaxLength = 2000;
     private const int DepartmentMaxLength = 100;
 
-    [Required]
     [Range(1, int.MaxValue, ErrorMessage = "CitizenId is required.")]
-    public int CitizenId { get; set; }
+    public int? CitizenId { get; set; }
+
+    [StringLength(NameMaxLength)]
+    public string? CitizenFirstName { get; set; }
+
+    [StringLength(NameMaxLength)]
+    public string? CitizenLastName { get; set; }
+
+    [StringLength(EmailMaxLength)]
+    public string? CitizenEmail { get; set; }
+
+    [StringLength(PhoneMaxLength)]
+    public string? CitizenPhoneNumber { get; set; }
+
+    [StringLength(MailingAddressMaxLength)]
+    public string? CitizenMailingAddress { get; set; }
 
     [Required]
     [StringLength(TitleMaxLength)]
@@ -46,6 +64,24 @@ public class CreateServiceRequestDto : IValidatableObject
         if (!Enum.IsDefined(Priority))
         {
             yield return new ValidationResult("Priority must be a valid request priority.", [nameof(Priority)]);
+        }
+
+        if (!CitizenId.HasValue)
+        {
+            if (string.IsNullOrWhiteSpace(CitizenFirstName))
+            {
+                yield return new ValidationResult("Citizen first name is required when CitizenId is not provided.", [nameof(CitizenFirstName)]);
+            }
+
+            if (string.IsNullOrWhiteSpace(CitizenLastName))
+            {
+                yield return new ValidationResult("Citizen last name is required when CitizenId is not provided.", [nameof(CitizenLastName)]);
+            }
+
+            if (string.IsNullOrWhiteSpace(CitizenEmail))
+            {
+                yield return new ValidationResult("Citizen email is required when CitizenId is not provided.", [nameof(CitizenEmail)]);
+            }
         }
     }
 }

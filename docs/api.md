@@ -76,7 +76,11 @@ Example request:
 
 ```json
 {
-  "citizenId": 1,
+  "citizenFirstName": "Morgan",
+  "citizenLastName": "Lee",
+  "citizenEmail": "morgan.lee@example.com",
+  "citizenPhoneNumber": "555-0140",
+  "citizenMailingAddress": "140 Demo Plaza",
   "title": "Streetlight outage",
   "description": "The streetlight near the community center is not working.",
   "requestCategoryId": 1,
@@ -88,8 +92,9 @@ Example request:
 Behavior:
 
 - New requests always start as `Submitted`.
-- `title`, `description`, `citizenId`, `requestCategoryId`, and valid `priority` are required.
-- The referenced citizen and category must exist.
+- `title`, `description`, `requestCategoryId`, and valid `priority` are required.
+- Either provide an existing `citizenId` or provide citizen first name, last name, and email.
+- The referenced category must exist.
 
 Success returns `201 Created` with the created request body.
 

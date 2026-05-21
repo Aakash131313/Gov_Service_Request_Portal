@@ -28,7 +28,12 @@ export interface ServiceRequest {
 }
 
 export interface CreateServiceRequest {
-  citizenId: number;
+  citizenId?: number;
+  citizenFirstName?: string;
+  citizenLastName?: string;
+  citizenEmail?: string;
+  citizenPhoneNumber?: string;
+  citizenMailingAddress?: string;
   title: string;
   description: string;
   requestCategoryId: number;

@@ -71,21 +71,7 @@ public class ServiceRequestService(GovServiceDbContext dbContext) : IServiceRequ
             return ServiceResult<ServiceRequestDto>.Failure(OperationErrorType.Validation, validationError);
         }
 
-        var citizen = await dbContext.Citizens.FirstOrDefaultAsync(c => c.Id == request.CitizenId, cancellationToken);
         var categoryExists = await dbContext.RequestCategories.AnyAsync(category => category.Id == request.RequestCategoryId, cancellationToken);
-
-        if (citizen is null)
-        {
-            return ServiceResult<ServiceRequestDto>.Failure(
-                OperationErrorType.Validation,
-                "CitizenId does not match an existing citizen.");
-        }
-
-        validationError = ValidateCitizenContact(citizen);
-        if (validationError is not null)
-        {
-            return ServiceResult<ServiceRequestDto>.Failure(OperationErrorType.Validation, validationError);
-        }
 
         if (!categoryExists)
         {
@@ -94,10 +80,18 @@ public class ServiceRequestService(GovServiceDbContext dbContext) : IServiceRequ
                 "RequestCategoryId does not match an existing category.");
         }
 
+        var citizenResult = await GetOrCreateCitizenAsync(request, cancellationToken);
+        if (!citizenResult.IsSuccess)
+        {
+            return ServiceResult<ServiceRequestDto>.Failure(
+                citizenResult.ErrorType ?? OperationErrorType.Validation,
+                citizenResult.ErrorMessage ?? "Citizen contact information is invalid.");
+        }
+
         var now = DateTime.UtcNow;
         var entity = new ServiceRequest
         {
-            CitizenId = request.CitizenId,
+            CitizenId = citizenResult.Value!.Id,
             Title = request.Title.Trim(),
             Description = request.Description.Trim(),
             RequestCategoryId = request.RequestCategoryId,
@@ -311,6 +305,53 @@ public class ServiceRequestService(GovServiceDbContext dbContext) : IServiceRequ
         }
 
         return null;
+    }
+
+    private async Task<ServiceResult<Citizen>> GetOrCreateCitizenAsync(
+        CreateServiceRequestDto request,
+        CancellationToken cancellationToken)
+    {
+        if (request.CitizenId.HasValue)
+        {
+            var existingCitizen = await dbContext.Citizens
+                .FirstOrDefaultAsync(citizen => citizen.Id == request.CitizenId.Value, cancellationToken);
+
+            if (existingCitizen is null)
+            {
+                return ServiceResult<Citizen>.Failure(
+                    OperationErrorType.Validation,
+                    "CitizenId does not match an existing citizen.");
+            }
+
+            var existingValidationError = ValidateCitizenContact(existingCitizen);
+            return existingValidationError is null
+                ? ServiceResult<Citizen>.Success(existingCitizen)
+                : ServiceResult<Citizen>.Failure(OperationErrorType.Validation, existingValidationError);
+        }
+
+        var citizen = new Citizen
+        {
+            FirstName = request.CitizenFirstName!.Trim(),
+            LastName = request.CitizenLastName!.Trim(),
+            Email = request.CitizenEmail!.Trim(),
+            PhoneNumber = string.IsNullOrWhiteSpace(request.CitizenPhoneNumber)
+                ? null
+                : request.CitizenPhoneNumber.Trim(),
+            MailingAddress = string.IsNullOrWhiteSpace(request.CitizenMailingAddress)
+                ? null
+                : request.CitizenMailingAddress.Trim()
+        };
+
+        var validationError = ValidateCitizenContact(citizen);
+        if (validationError is not null)
+        {
+            return ServiceResult<Citizen>.Failure(OperationErrorType.Validation, validationError);
+        }
+
+        dbContext.Citizens.Add(citizen);
+        await dbContext.SaveChangesAsync(cancellationToken);
+
+        return ServiceResult<Citizen>.Success(citizen);
     }
 
     private static string? ApplyStatusTransition(
