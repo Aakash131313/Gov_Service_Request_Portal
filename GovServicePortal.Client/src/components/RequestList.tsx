@@ -11,7 +11,7 @@ interface RequestListProps {
 
 export function RequestList({ compact = false, onSelect, requests }: RequestListProps) {
   if (requests.length === 0) {
-    return <EmptyState title="No requests found" message="Adjust filters or submit a new service request." />;
+    return <EmptyState title="No matching requests" message="Clear one or more filters, or submit a new demo service request." />;
   }
 
   return (
@@ -32,7 +32,7 @@ export function RequestList({ compact = false, onSelect, requests }: RequestList
             <tr key={request.id} onClick={() => onSelect(request.id)}>
               <td>
                 <strong>{request.title}</strong>
-                <span>#{request.id} · {request.citizenName || "Demo citizen"}</span>
+                <span>#{request.id} - {request.citizenName || "Demo citizen"}</span>
               </td>
               <td>
                 <StatusBadge value={request.status} />

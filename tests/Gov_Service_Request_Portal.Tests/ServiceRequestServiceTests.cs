@@ -102,6 +102,27 @@ public class ServiceRequestServiceTests
     }
 
     [Fact]
+    public async Task UpdateRequestStatusAsync_WithInvalidTransition_ReturnsValidationFailure()
+    {
+        await using var database = await TestDatabase.CreateAsync();
+        var requestId = await database.AddRequestAsync(RequestStatus.Submitted, RequestPriority.High, "PublicWorks");
+        var service = new ServiceRequestService(database.Context);
+
+        var result = await service.UpdateRequestStatusAsync(
+            requestId,
+            new UpdateRequestStatusDto
+            {
+                Status = RequestStatus.Resolved,
+                ResolutionNotes = "Closing directly from submitted should not be allowed."
+            },
+            userRole: "Staff");
+
+        Assert.False(result.IsSuccess);
+        Assert.Equal(OperationErrorType.Validation, result.ErrorType);
+        Assert.Contains("Invalid status transition", result.ErrorMessage);
+    }
+
+    [Fact]
     public async Task GetRequestsAsync_FiltersByStatusCategoryPriorityAndDepartment()
     {
         await using var database = await TestDatabase.CreateAsync();

@@ -96,9 +96,10 @@ export function StaffDashboardPage({ onSelectRequest }: StaffDashboardPageProps)
         <form className="status-form" onSubmit={updateStatus}>
           <Field label="Request">
             <SelectInput value={selectedRequestId} onChange={(event) => setSelectedRequestId(event.target.value)}>
+              {requests.length === 0 && <option value="">No requests available</option>}
               {requests.map((request) => (
                 <option key={request.id} value={request.id}>
-                  #{request.id} · {request.title}
+                  #{request.id} - {request.title}
                 </option>
               ))}
             </SelectInput>
@@ -117,7 +118,7 @@ export function StaffDashboardPage({ onSelectRequest }: StaffDashboardPageProps)
               <TextArea value={resolutionNotes} onChange={(event) => setResolutionNotes(event.target.value)} />
             </Field>
           )}
-          <Button disabled={isUpdating}>{isUpdating ? "Updating..." : "Update Status"}</Button>
+          <Button disabled={isUpdating || requests.length === 0}>{isUpdating ? "Updating..." : "Update Status"}</Button>
         </form>
       </Card>
       <Card title="Current Request Queue">
@@ -143,6 +144,10 @@ function MetricCard({ label, value }: { label: string; value: number }) {
 }
 
 function GroupList({ items }: { items: { name: string; count: number }[] }) {
+  if (items.length === 0) {
+    return <p className="muted-text">No report data available.</p>;
+  }
+
   return (
     <div className="group-list">
       {items.map((item) => (

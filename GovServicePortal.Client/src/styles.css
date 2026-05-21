@@ -355,6 +355,10 @@ textarea {
   margin: 4px 0 0;
 }
 
+.muted-text {
+  color: #65758b;
+}
+
 .detail-actions {
   display: flex;
   justify-content: space-between;
